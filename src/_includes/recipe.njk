@@ -11,6 +11,7 @@ layout: base.njk
       {% if cookTime %}<div><dt>Cook</dt><dd>{{ cookTime }}</dd></div>{% endif %}
       <div><dt>Serves</dt><dd>{{ servings }}</dd></div>
     </dl>
+    {% if source %}<p class="source">{{ source }}</p>{% endif %}
     {% if image %}<img class="hero" src="{{ image }}" alt="{{ title }}">{% endif %}
   </header>
 
@@ -24,7 +25,9 @@ layout: base.njk
         <button type="button" data-step="1" aria-label="More servings">+</button>
       </div>
       <ul class="ingredients">
-        {% for i in ingredients %}<li data-original="{{ i }}">{{ i }}</li>{% endfor %}
+        {% for i in ingredients %}
+        {% if i.slice(-1) == ":" %}<li class="group">{{ i.slice(0, -1) }}</li>{% else %}<li data-original="{{ i }}">{{ i }}</li>{% endif %}
+        {% endfor %}
       </ul>
       <div class="controls" hidden>
         <button id="cook" type="button" aria-pressed="false">Start cooking mode</button>

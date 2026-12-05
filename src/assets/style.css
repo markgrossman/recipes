@@ -102,6 +102,10 @@ button:hover { border-color: var(--accent); }
 #wake { margin: .6rem 0 0; font-size: .85rem; color: var(--muted); text-align: center; }
 #wake:empty { display: none; }
 
+.ingredients li.group { font-weight: 700; padding-top: 1.1rem; }
+.source { font-size: .85rem; margin-bottom: 0; }
+.method h2:not(:first-child) { margin-top: 2rem; }
+
 .method ol { list-style: none; padding: 0; counter-reset: step; }
 .method ol > li { counter-increment: step; position: relative; min-height: 3.5rem; margin-bottom: 1.25rem; padding: .35rem 0 0 4.5rem; font-size: 1.15rem; }
 .method ol > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 2.75rem; height: 2.75rem; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: var(--text); border: var(--border); font-size: 1.15rem; font-weight: 700; }

@@ -3,7 +3,7 @@ import { scaleIngredient } from "./scale.js";
 const servings = document.querySelector("#servings");
 const button = document.querySelector("#cook");
 const status = document.querySelector("#wake");
-const ingredients = [...document.querySelectorAll(".ingredients li")];
+const ingredients = [...document.querySelectorAll(".ingredients li[data-original]")];
 const items = [...ingredients, ...document.querySelectorAll(".method ol > li")];
 let cooking = false;
 let lock = null;

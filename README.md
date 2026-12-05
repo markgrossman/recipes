@@ -28,6 +28,9 @@ Create `src/recipes/<name>.md`:
 
     1. First step.
 
+An ingredient ending in a colon, such as `"For the sauce:"` (keep the quotes),
+becomes a subheading. Add `source:` to credit where a recipe came from.
+
 The serving scaler only changes the quantity at the start of an ingredient line,
 so write amounts first. In `2 x 400g tins`, only the `2` is scaled.
 

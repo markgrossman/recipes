@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if title %}{{ title }} · {% endif %}{{ site.name }}</title>
   {% set summary = description or site.description %}
-  {% if image %}{% set preview = image %}{% elif ogType == "article" %}{% set preview = "/og/recipes/" + page.fileSlug + ".png" %}{% else %}{% set preview = "/og/default.png" %}{% endif %}
+  {% if image %}{% set preview = image %}{% elif ogType == "article" %}{% set preview = "/og/recipes/" + page.fileSlug + ".png?v=2" %}{% else %}{% set preview = "/og/default.png?v=2" %}{% endif %}
   <meta name="description" content="{{ summary }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
   <meta property="og:site_name" content="{{ site.name }}">
@@ -27,7 +27,8 @@
 </head>
 <body>
   <header class="site">
-    <a class="brand" href="/">Our Recipes</a>
+    {# The homepage shows the name large instead. #}
+    {% if page.url != "/" %}<a class="brand" href="/">{{ site.name }}</a>{% endif %}
     <nav><a href="/">All recipes</a><a href="/categories/">Categories</a></nav>
   </header>
   <main>{{ content | safe }}</main>

@@ -3,12 +3,11 @@ layout: base.njk
 ---
 {% from "cards.njk" import cards %}
 <div class="welcome">
-  <div>
-    <h1>What are we cooking?</h1>
-    <input id="search" type="search" placeholder="Search recipes" aria-label="Search recipes" hidden>
-    <p class="tags">{% for t in collections.tagList %}<a href="/categories/{{ t | slugify }}/">{{ t }}</a>{% endfor %}</p>
-  </div>
-  <figure>{{ "spoon" | icon | safe }}<figcaption>Stirring the pot…</figcaption></figure>
+  <h1 class="wordmark">{{ site.name }}
+    <svg viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17C90 7 220 3 396 9M70 21c80-6 160-8 250-6" fill="none" stroke="currentColor" stroke-linecap="round"/></svg>
+  </h1>
+  <input id="search" type="search" placeholder="Search recipes" aria-label="Search recipes" hidden>
+  <p class="tags">{% for t in collections.tagList %}<a href="/categories/{{ t | slugify }}/">{{ t }}</a>{% endfor %}</p>
 </div>
 {{ cards(collections.recipes) }}
 <p id="empty" hidden>No recipes match.</p>

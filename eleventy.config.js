@@ -6,6 +6,13 @@ export default function (eleventyConfig) {
   // Rewrites root-relative links when the site is served from /<repo>/.
   eleventyConfig.addPlugin(HtmlBasePlugin);
   eleventyConfig.addPassthroughCopy("src/assets");
+  // Self-hosted fonts, so pages make no requests to other sites.
+  for (const [family, weights] of [["frank-ruhl-libre", [400, 700]], ["noto-sans", [400, 600, 700]], ["caveat", [500, 700]]]) {
+    for (const weight of weights) {
+      const file = `${family}-latin-${weight}-normal.woff2`;
+      eleventyConfig.addPassthroughCopy({ [`node_modules/@fontsource/${family}/files/${file}`]: `fonts/${file}` });
+    }
+  }
 
   let recipes = [];
   eleventyConfig.addCollection("recipes", (api) => {

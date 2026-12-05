@@ -36,6 +36,15 @@ so write amounts first. In `2 x 400g tins`, only the `2` is scaled.
 
 Don't use `all` or `recipes` as tag names; Eleventy reserves or already uses them.
 
+## Story cards
+
+Add `story:`, a list of short notes in your own words, to show them as swipeable
+note cards on the recipe page:
+
+    story:
+      - First memory or tip.
+      - Second one.
+
 ## Icons and link previews
 
 The build draws a 1200×630 preview card for each recipe (a recipe with an

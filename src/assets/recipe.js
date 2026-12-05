@@ -42,7 +42,6 @@ async function keepAwake() {
 function setCooking(on) {
   cooking = on;
   button.setAttribute("aria-pressed", String(on));
-  button.textContent = on ? "Stop cooking mode" : "Start cooking mode";
   document.body.classList.toggle("cooking", on);
   for (const li of items) {
     if (on) {

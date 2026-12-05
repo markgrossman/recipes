@@ -50,6 +50,12 @@ rewrite the method concisely in your own words. Leave out headnotes, stories and
 asides. Always fill in `source`; if the images don't show it, ask, or say in the
 pull request that it is a guess. Family recipes can keep their original wording.
 
+## Story cards
+
+`story:` is an optional list of short notes shown as cards. Only add it from words
+the family supplies. Never invent a memory or quote, and never copy a published
+headnote into it.
+
 ## Photos
 
 - Never commit pictures of recipe text. Transcribe them only.

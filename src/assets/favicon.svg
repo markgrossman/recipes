@@ -1,12 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#b23a1e"/>
-  <g fill="none" stroke="#fcecbb" stroke-width="4" stroke-linecap="round">
-    <path d="M24 9c-4 4 4 7 0 12M32 9c-4 4 4 7 0 12M40 9c-4 4 4 7 0 12"/>
-  </g>
-  <g fill="#fff8e6">
-    <rect x="11" y="26" width="42" height="7" rx="3.5"/>
-    <path d="M15 35h34v12a8 8 0 0 1-8 8H23a8 8 0 0 1-8-8z"/>
-    <rect x="6" y="37" width="8" height="5" rx="2.5"/>
-    <rect x="50" y="37" width="8" height="5" rx="2.5"/>
+  <rect width="64" height="64" rx="14" fill="#a63a20"/>
+  <g transform="rotate(45 32 32)" fill="#fff8e6">
+    <rect x="28.5" y="2" width="7" height="42" rx="3.5"/>
+    <ellipse cx="32" cy="48" rx="9.5" ry="14"/>
+    <ellipse cx="32" cy="49" rx="4.5" ry="8" fill="none" stroke="#a63a20" stroke-width="2"/>
   </g>
 </svg>

@@ -2,10 +2,13 @@
 layout: base.njk
 ---
 {% from "cards.njk" import cards %}
-<div class="hero-block">
-  <h1>What are we cooking?</h1>
-  <input id="search" type="search" placeholder="Search recipes" aria-label="Search recipes" hidden>
-  <p class="tags">{% for t in collections.tagList %}<a href="/tags/{{ t | slugify }}/">{{ t }}</a>{% endfor %}</p>
+<div class="welcome">
+  <div>
+    <h1>What are we cooking?</h1>
+    <input id="search" type="search" placeholder="Search recipes" aria-label="Search recipes" hidden>
+    <p class="tags">{% for t in collections.tagList %}<a href="/tags/{{ t | slugify }}/">{{ t }}</a>{% endfor %}</p>
+  </div>
+  <figure>{% include "spoon.njk" %}<figcaption>Stirring the pot…</figcaption></figure>
 </div>
 {{ cards(collections.recipes) }}
 <p id="empty" hidden>No recipes match.</p>

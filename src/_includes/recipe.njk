@@ -1,23 +1,40 @@
 ---
 layout: base.njk
 ---
+{% from "cards.njk" import cards %}
 <article class="recipe">
   <header class="intro">
-    <p class="tags">{% for t in tags %}<a href="/tags/{{ t | slugify }}/">{{ t }}</a>{% endfor %}</p>
     <h1>{{ title }}</h1>
-    <p class="lede">{{ description }}</p>
     <dl class="facts">
+      <div><dt>Serves</dt><dd>{{ servings }}</dd></div>
       {% if prepTime %}<div><dt>Prep</dt><dd>{{ prepTime }}</dd></div>{% endif %}
       {% if cookTime %}<div><dt>Cook</dt><dd>{{ cookTime }}</dd></div>{% endif %}
-      <div><dt>Serves</dt><dd>{{ servings }}</dd></div>
+      {% if source %}<div class="source"><dt>Source</dt><dd>{{ source }}</dd></div>{% endif %}
     </dl>
-    {% if source %}<p class="source">{{ source }}</p>{% endif %}
     {% if image %}<img class="hero" src="{{ image }}" alt="{{ title }}">{% endif %}
+    <p class="lede">{{ description }}</p>
+    <p class="tags">{% for t in tags %}<a href="/tags/{{ t | slugify }}/">{{ t }}</a>{% endfor %}</p>
+    <div class="controls cookbar" hidden>
+      <button id="cook" type="button" aria-pressed="false">
+        <span>Cooking mode <small>Tick off steps and keep the screen on</small></span>
+        <span class="switch" aria-hidden="true"></span>
+      </button>
+      <p id="wake" role="status"></p>
+    </div>
   </header>
 
+  {% if story %}
+  <details class="fold story" open>
+    <summary><h2>Story</h2></summary>
+    <ol class="notes" tabindex="0">
+      {% for note in story %}<li><span class="count">{{ loop.index }} / {{ story.length }}</span>{% if loop.first %}{% include "spoon.njk" %}{% endif %}<p>{{ note }}</p></li>{% endfor %}
+    </ol>
+  </details>
+  {% endif %}
+
   <div class="columns">
-    <section class="panel">
-      <h2>Ingredients</h2>
+    <section class="block">
+      <h2 class="heading">Ingredients</h2>
       <div class="controls stepper" hidden>
         <label for="servings">Servings</label>
         <button type="button" data-step="-1" aria-label="Fewer servings">−</button>
@@ -29,13 +46,19 @@ layout: base.njk
         {% if i.slice(-1) == ":" %}<li class="group">{{ i.slice(0, -1) }}</li>{% else %}<li data-original="{{ i }}">{{ i }}</li>{% endif %}
         {% endfor %}
       </ul>
-      <div class="controls" hidden>
-        <button id="cook" type="button" aria-pressed="false">Start cooking mode</button>
-        <p id="wake" role="status"></p>
-      </div>
     </section>
 
-    <div class="method">{{ content | safe }}</div>
+    <section class="block">
+      <h2 class="heading">Recipe</h2>
+      <div class="method">{{ content | safe }}</div>
+    </section>
   </div>
 </article>
+
+{% if collections.recipes.length > 1 %}
+<aside class="more">
+  <h2>More recipes</h2>
+  {{ cards(collections.recipes, page.url, "row") }}
+</aside>
+{% endif %}
 <script type="module" src="/assets/recipe.js"></script>

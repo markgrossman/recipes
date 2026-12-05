@@ -1,15 +1,14 @@
-{% macro cards(recipes) %}
-<ul class="cards">
-  {% for r in recipes %}
+{% macro cards(recipes, skip = "", extra = "") %}
+<ul class="cards {{ extra }}">
+  {% for r in recipes %}{% if r.url != skip %}
   <li data-search="{{ r.data.title }} {{ r.data.tags | join(' ') }} {{ r.data.ingredients | join(' ') }}">
-    {% if r.data.image %}<img src="{{ r.data.image }}" alt="" loading="lazy">{% endif %}
-    <div class="body">
-      <h2><a href="{{ r.url }}">{{ r.data.title }}</a></h2>
-      <p>{{ r.data.description }}</p>
-      <p class="meta">{% if r.data.prepTime %}<span>Prep {{ r.data.prepTime }}</span>{% endif %}{% if r.data.cookTime %}<span>Cook {{ r.data.cookTime }}</span>{% endif %}</p>
-      <p class="tags">{% for t in r.data.tags %}<a href="/tags/{{ t | slugify }}/">{{ t }}</a>{% endfor %}</p>
+    <div class="art">
+      {% if r.data.image %}<img src="{{ r.data.image }}" alt="" loading="lazy">{% else %}{% include "spoon.njk" %}{% endif %}
     </div>
+    <h3><a href="{{ r.url }}">{{ r.data.title }}</a></h3>
+    <p>{{ r.data.description }}</p>
+    <p class="tags">{% for t in r.data.tags %}<a href="/tags/{{ t | slugify }}/">{{ t }}</a>{% endfor %}</p>
   </li>
-  {% endfor %}
+  {% endif %}{% endfor %}
 </ul>
 {% endmacro %}

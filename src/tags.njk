@@ -1,0 +1,9 @@
+---
+layout: base.njk
+title: Tags
+permalink: /tags/
+---
+<h1>Tags</h1>
+<ul class="tag-index">
+  {% for t in collections.tagList %}<li><a href="/tags/{{ t | slugify }}/"><span>{{ t }}</span><small>{{ collections[t].length }}</small></a></li>{% endfor %}
+</ul>

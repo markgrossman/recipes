@@ -1,0 +1,12 @@
+---
+layout: base.njk
+---
+{% from "cards.njk" import cards %}
+<div class="hero-block">
+  <h1>What are we cooking?</h1>
+  <input id="search" type="search" placeholder="Search recipes" aria-label="Search recipes" hidden>
+  <p class="tags">{% for t in collections.tagList %}<a href="/tags/{{ t | slugify }}/">{{ t }}</a>{% endfor %}</p>
+</div>
+{{ cards(collections.recipes) }}
+<p id="empty" hidden>No recipes match.</p>
+<script type="module" src="/assets/search.js"></script>

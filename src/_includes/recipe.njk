@@ -1,0 +1,38 @@
+---
+layout: base.njk
+---
+<article class="recipe">
+  <header class="intro">
+    <p class="tags">{% for t in tags %}<a href="/tags/{{ t | slugify }}/">{{ t }}</a>{% endfor %}</p>
+    <h1>{{ title }}</h1>
+    <p class="lede">{{ description }}</p>
+    <dl class="facts">
+      {% if prepTime %}<div><dt>Prep</dt><dd>{{ prepTime }}</dd></div>{% endif %}
+      {% if cookTime %}<div><dt>Cook</dt><dd>{{ cookTime }}</dd></div>{% endif %}
+      <div><dt>Serves</dt><dd>{{ servings }}</dd></div>
+    </dl>
+    {% if image %}<img class="hero" src="{{ image }}" alt="{{ title }}">{% endif %}
+  </header>
+
+  <div class="columns">
+    <section class="panel">
+      <h2>Ingredients</h2>
+      <div class="controls stepper" hidden>
+        <label for="servings">Servings</label>
+        <button type="button" data-step="-1" aria-label="Fewer servings">−</button>
+        <input id="servings" type="number" min="1" max="100" value="{{ servings }}" data-base="{{ servings }}">
+        <button type="button" data-step="1" aria-label="More servings">+</button>
+      </div>
+      <ul class="ingredients">
+        {% for i in ingredients %}<li data-original="{{ i }}">{{ i }}</li>{% endfor %}
+      </ul>
+      <div class="controls" hidden>
+        <button id="cook" type="button" aria-pressed="false">Start cooking mode</button>
+        <p id="wake" role="status"></p>
+      </div>
+    </section>
+
+    <div class="method">{{ content | safe }}</div>
+  </div>
+</article>
+<script type="module" src="/assets/recipe.js"></script>

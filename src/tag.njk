@@ -1,0 +1,13 @@
+---
+layout: base.njk
+pagination:
+  data: collections.tagList
+  size: 1
+  alias: tag
+permalink: "/tags/{{ tag | slugify }}/"
+eleventyComputed:
+  title: "{{ tag }}"
+---
+{% from "cards.njk" import cards %}
+<h1>Tagged “{{ tag }}”</h1>
+{{ cards(collections[tag]) }}

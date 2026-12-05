@@ -1,0 +1,40 @@
+# Recipes
+
+A static recipe site built with [Eleventy](https://www.11ty.dev/) and hosted on GitHub Pages.
+
+## Run locally
+
+    npm install
+    npm start      # http://localhost:8080
+    npm test
+
+## Add a recipe
+
+Create `src/recipes/<name>.md`:
+
+    ---
+    title: My Recipe
+    description: One line about it.
+    tags: [dinner]
+    servings: 4
+    prepTime: 10 min
+    cookTime: 20 min
+    ingredients:
+      - 2 cups rice
+    # Optional photo, saved under src/assets/:
+    # image: /assets/my-recipe.jpg
+    ---
+    ## Method
+
+    1. First step.
+
+The serving scaler only changes the quantity at the start of an ingredient line,
+so write amounts first. In `2 x 400g tins`, only the `2` is scaled.
+
+Don't use `all` or `recipes` as tag names; Eleventy reserves or already uses them.
+
+## Deploy
+
+1. Push this folder to a GitHub repository on the `main` branch.
+2. In the repository, open Settings → Pages and set Source to **GitHub Actions**.
+3. Each push to `main` tests, builds and publishes the site.

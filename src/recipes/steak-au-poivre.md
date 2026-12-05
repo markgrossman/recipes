@@ -5,6 +5,7 @@ tags: [dinner, beef]
 servings: 4
 prepTime: 25 min
 cookTime: 20 min
+source: Adapted from a Molly Baz cookbook
 ingredients:
   - 1 large shallot
   - 4 garlic cloves

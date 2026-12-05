@@ -9,6 +9,8 @@
     "test": "node --test"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.8"
+    "@11ty/eleventy": "^3.1.8",
+    "@expo-google-fonts/nunito-sans": "^0.4.2",
+    "@resvg/resvg-js": "^2.6.2"
   }
 }

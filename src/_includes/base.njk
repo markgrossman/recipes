@@ -3,7 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if title %}{{ title }} · {% endif %}Recipes</title>
+  <title>{% if title %}{{ title }} · {% endif %}{{ site.name }}</title>
+  {% set summary = description or site.description %}
+  {% if image %}{% set preview = image %}{% elif ogType == "article" %}{% set preview = "/og/recipes/" + page.fileSlug + ".png" %}{% else %}{% set preview = "/og/default.png" %}{% endif %}
+  <meta name="description" content="{{ summary }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:type" content="{{ ogType or 'website' }}">
+  <meta property="og:title" content="{{ title or site.name }}">
+  <meta property="og:description" content="{{ summary }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:image" content="{{ site.url }}{{ preview }}">
+  {% if not image %}<meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">{% endif %}
+  <meta property="og:image:alt" content="{{ title or site.name }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#fdf9f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171412" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>

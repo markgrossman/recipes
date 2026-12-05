@@ -36,6 +36,13 @@ so write amounts first. In `2 x 400g tins`, only the `2` is scaled.
 
 Don't use `all` or `recipes` as tag names; Eleventy reserves or already uses them.
 
+## Icons and link previews
+
+The build draws a 1200×630 preview card for each recipe (a recipe with an
+`image` uses that photo instead) and PNG icons from `src/assets/favicon.svg`.
+The site's name, address and description live in `src/_data/site.json`; update
+`url` there if the domain changes.
+
 ## Deploy
 
 1. Push this folder to a GitHub repository on the `main` branch.

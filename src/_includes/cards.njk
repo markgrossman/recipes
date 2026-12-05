@@ -3,7 +3,7 @@
   {% for r in recipes %}{% if r.url != skip %}
   <li data-search="{{ r.data.title }} {{ r.data.tags | join(' ') }} {{ r.data.ingredients | join(' ') }}">
     <div class="art">
-      {% if r.data.image %}<img src="{{ r.data.image }}" alt="" loading="lazy">{% else %}{% include "spoon.njk" %}{% endif %}
+      {% if r.data.image %}<img src="{{ r.data.image }}" alt="" loading="lazy">{% else %}{{ r.data.tags | mainTag | icon | safe }}{% endif %}
     </div>
     <h3><a href="{{ r.url }}">{{ r.data.title }}</a></h3>
     <p>{{ r.data.description }}</p>

@@ -8,7 +8,7 @@ layout: base.njk
     <input id="search" type="search" placeholder="Search recipes" aria-label="Search recipes" hidden>
     <p class="tags">{% for t in collections.tagList %}<a href="/tags/{{ t | slugify }}/">{{ t }}</a>{% endfor %}</p>
   </div>
-  <figure>{% include "spoon.njk" %}<figcaption>Stirring the pot…</figcaption></figure>
+  <figure>{{ "spoon" | icon | safe }}<figcaption>Stirring the pot…</figcaption></figure>
 </div>
 {{ cards(collections.recipes) }}
 <p id="empty" hidden>No recipes match.</p>

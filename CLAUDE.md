@@ -35,6 +35,9 @@ A request like "add this recipe" with photos or screenshots attached means:
     1. First step.
 
 - Omit `prepTime` and `cookTime` if the original gives none.
+- `servings` is a single number. If the original gives a range, a cookie count or
+  nothing, omit it (the scaler then offers batches) and put any stated amount in
+  `yield`. Never invent a number.
 - Keep quantities and units exactly as written.
 - Put the amount first on each ingredient line; the serving scaler only changes
   the leading number. Split lines such as "2 eggs and 2 yolks" into two.
@@ -49,12 +52,6 @@ For recipes from books, magazines or websites, keep the ingredient facts but
 rewrite the method concisely in your own words. Leave out headnotes, stories and
 asides. Always fill in `source`; if the images don't show it, ask, or say in the
 pull request that it is a guess. Family recipes can keep their original wording.
-
-## Story cards
-
-`story:` is an optional list of short notes shown as cards. Only add it from words
-the family supplies. Never invent a memory or quote, and never copy a published
-headnote into it.
 
 ## Photos
 

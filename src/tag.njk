@@ -9,5 +9,5 @@ eleventyComputed:
   title: "{{ tag }}"
 ---
 {% from "cards.njk" import cards %}
-<h1>Tagged “{{ tag }}”</h1>
+<div class="tag-title">{{ tag | icon | safe }}<h1>Tagged “{{ tag }}”</h1></div>
 {{ cards(collections[tag]) }}

@@ -1,10 +1,13 @@
 import { readFileSync } from "node:fs";
 import { HtmlBasePlugin } from "@11ty/eleventy";
+import { icon, mainTag } from "./lib/icons.js";
 import { writeImages } from "./lib/images.js";
 
 export default function (eleventyConfig) {
   // Rewrites root-relative links when the site is served from /<repo>/.
   eleventyConfig.addPlugin(HtmlBasePlugin);
+  eleventyConfig.addFilter("icon", icon);
+  eleventyConfig.addFilter("mainTag", mainTag);
   eleventyConfig.addPassthroughCopy("src/assets");
   // Self-hosted fonts, so pages make no requests to other sites.
   for (const [family, weights] of [["frank-ruhl-libre", [400, 700]], ["noto-sans", [400, 600, 700]], ["caveat", [500, 700]]]) {

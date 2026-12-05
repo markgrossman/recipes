@@ -31,19 +31,18 @@ Create `src/recipes/<name>.md`:
 An ingredient ending in a colon, such as `"For the sauce:"` (keep the quotes),
 becomes a subheading. Add `source:` to credit where a recipe came from.
 
+If a recipe has no serving count, leave out `servings`; the scaler then offers
+batches. Use `yield:` for text such as `About 3 dozen cookies`.
+
 The serving scaler only changes the quantity at the start of an ingredient line,
 so write amounts first. In `2 x 400g tins`, only the `2` is scaled.
 
 Don't use `all` or `recipes` as tag names; Eleventy reserves or already uses them.
 
-## Story cards
+## Tag icons
 
-Add `story:`, a list of short notes in your own words, to show them as swipeable
-note cards on the recipe page:
-
-    story:
-      - First memory or tip.
-      - Second one.
+Each tag's drawing lives in `lib/icons.js`. A tag without one shows the wooden
+spoon. A recipe card uses its food tag (such as `soup`) ahead of its meal tag.
 
 ## Icons and link previews
 

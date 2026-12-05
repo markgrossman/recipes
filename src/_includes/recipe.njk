@@ -6,7 +6,8 @@ layout: base.njk
   <header class="intro">
     <h1>{{ title }}</h1>
     <dl class="facts">
-      <div><dt>Serves</dt><dd>{{ servings }}</dd></div>
+      {% if servings %}<div><dt>Serves</dt><dd>{{ servings }}</dd></div>{% endif %}
+      {% if yield %}<div><dt>Makes</dt><dd>{{ yield }}</dd></div>{% endif %}
       {% if prepTime %}<div><dt>Prep</dt><dd>{{ prepTime }}</dd></div>{% endif %}
       {% if cookTime %}<div><dt>Cook</dt><dd>{{ cookTime }}</dd></div>{% endif %}
       {% if source %}<div class="source"><dt>Source</dt><dd>{{ source }}</dd></div>{% endif %}
@@ -23,23 +24,14 @@ layout: base.njk
     </div>
   </header>
 
-  {% if story %}
-  <details class="fold story" open>
-    <summary><h2>Story</h2></summary>
-    <ol class="notes" tabindex="0">
-      {% for note in story %}<li><span class="count">{{ loop.index }} / {{ story.length }}</span>{% if loop.first %}{% include "spoon.njk" %}{% endif %}<p>{{ note }}</p></li>{% endfor %}
-    </ol>
-  </details>
-  {% endif %}
-
   <div class="columns">
     <section class="block">
       <h2 class="heading">Ingredients</h2>
       <div class="controls stepper" hidden>
-        <label for="servings">Servings</label>
-        <button type="button" data-step="-1" aria-label="Fewer servings">−</button>
-        <input id="servings" type="number" min="1" max="100" value="{{ servings }}" data-base="{{ servings }}">
-        <button type="button" data-step="1" aria-label="More servings">+</button>
+        <label for="servings">{% if servings %}Servings{% else %}Batches{% endif %}</label>
+        <button type="button" data-step="-1" aria-label="Fewer">−</button>
+        <input id="servings" type="number" min="1" max="100" value="{{ servings or 1 }}" data-base="{{ servings or 1 }}">
+        <button type="button" data-step="1" aria-label="More">+</button>
       </div>
       <ul class="ingredients">
         {% for i in ingredients %}

@@ -4,10 +4,10 @@ pagination:
   data: collections.tagList
   size: 1
   alias: tag
-permalink: "/tags/{{ tag | slugify }}/"
+permalink: "/categories/{{ tag | slugify }}/"
 eleventyComputed:
-  title: "{{ tag }}"
+  title: "{{ tag | capitalize }}"
 ---
 {% from "cards.njk" import cards %}
-<div class="tag-title">{{ tag | icon | safe }}<h1>Tagged “{{ tag }}”</h1></div>
+<div class="tag-title">{{ tag | icon | safe }}<h1>{{ tag | capitalize }}</h1></div>
 {{ cards(collections[tag]) }}

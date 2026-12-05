@@ -6,7 +6,7 @@ layout: base.njk
   <div>
     <h1>What are we cooking?</h1>
     <input id="search" type="search" placeholder="Search recipes" aria-label="Search recipes" hidden>
-    <p class="tags">{% for t in collections.tagList %}<a href="/tags/{{ t | slugify }}/">{{ t }}</a>{% endfor %}</p>
+    <p class="tags">{% for t in collections.tagList %}<a href="/categories/{{ t | slugify }}/">{{ t }}</a>{% endfor %}</p>
   </div>
   <figure>{{ "spoon" | icon | safe }}<figcaption>Stirring the pot…</figcaption></figure>
 </div>

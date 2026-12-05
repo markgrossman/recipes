@@ -1,9 +1,9 @@
 ---
 layout: base.njk
-title: Tags
-permalink: /tags/
+title: Categories
+permalink: /categories/
 ---
-<h1>Tags</h1>
+<h1>Categories</h1>
 <ul class="tag-index">
-  {% for t in collections.tagList %}<li><a href="/tags/{{ t | slugify }}/">{{ t | icon | safe }}<span>{{ t }}</span><small>{{ collections[t].length }}</small></a></li>{% endfor %}
+  {% for t in collections.tagList %}<li><a href="/categories/{{ t | slugify }}/">{{ t | icon | safe }}<span>{{ t }}</span><small>{{ collections[t].length }}</small></a></li>{% endfor %}
 </ul>

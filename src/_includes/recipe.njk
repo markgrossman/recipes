@@ -14,7 +14,7 @@ layout: base.njk
     </dl>
     {% if image %}<img class="hero" src="{{ image }}" alt="{{ title }}">{% endif %}
     <p class="lede">{{ description }}</p>
-    <p class="tags">{% for t in tags %}<a href="/tags/{{ t | slugify }}/">{{ t }}</a>{% endfor %}</p>
+    <p class="tags">{% for t in tags %}<a href="/categories/{{ t | slugify }}/">{{ t }}</a>{% endfor %}</p>
     <div class="controls cookbar" hidden>
       <button id="cook" type="button" aria-pressed="false">
         <span>Cooking mode <small>Tick off steps and keep the screen on</small></span>

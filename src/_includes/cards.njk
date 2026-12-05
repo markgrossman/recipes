@@ -7,7 +7,7 @@
     </div>
     <h3><a href="{{ r.url }}">{{ r.data.title }}</a></h3>
     <p>{{ r.data.description }}</p>
-    <p class="tags">{% for t in r.data.tags %}<a href="/tags/{{ t | slugify }}/">{{ t }}</a>{% endfor %}</p>
+    <p class="tags">{% for t in r.data.tags %}<a href="/categories/{{ t | slugify }}/">{{ t }}</a>{% endfor %}</p>
   </li>
   {% endif %}{% endfor %}
 </ul>
